@@ -1,595 +1,115 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Minermaster21: vídeos, Shorts, humor, gaming y proyectos.">
-  <title>Minermaster21 | Creador de contenido</title>
-  <style>
-    :root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--text:#f4f7fb;--muted:#b8c4d6;--blue:#48a6ff;--cyan:#69e0e8}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1100px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:#080d18ed;border-bottom:1px solid #ffffff18;backdrop-filter:blur(12px)}
-    nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;font-size:1.15rem;white-space:nowrap}
-    .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);background:var(--panel)}
-    .brand span{color:var(--blue)}
-    .links{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
-    .hero{padding:88px 0 72px;background:radial-gradient(ellipse at 80% 15%,#164a7a66,transparent 42%),linear-gradient(135deg,#0b1425,#080d18 65%)}
-    .eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
-    h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:1.02;margin:14px 0}
-    h1 span{color:var(--blue)}
-    .lead{max-width:650px;color:var(--muted);font-size:1.12rem}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .btn{display:inline-block;padding:12px 19px;border-radius:999px;font-weight:700;background:var(--blue);color:#06101d}
-    .btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff40}
-    section{padding:68px 0}
-    .section-label{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;font-size:.76rem}
-    h2{font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0 18px}
-    .muted{color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--panel);border:1px solid #ffffff12;border-radius:18px;padding:22px}
-    .card h3{margin:0 0 8px}
-    .story{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
-    .quote{background:linear-gradient(145deg,#142b47,#111b2d);border:1px solid #ffffff18;border-radius:20px;padding:26px;font-size:1.2rem}
-    .placeholder{min-height:155px;border:1px dashed #6f8eaf88;border-radius:15px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);background:#ffffff05}
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .gallery .placeholder{min-height:190px}
-    .gallery-card{overflow:hidden;background:var(--panel);border:1px solid #ffffff18;border-radius:18px;min-height:190px}
-    .gallery-card img{display:block;width:100%;height:190px;object-fit:cover;background:#14243a}
-    .gallery-caption{padding:12px 15px;color:var(--muted);font-size:.92rem}
-    .gallery-card .gallery-mark{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#23619a,#101b2d 70%);font-size:2rem;font-weight:900;letter-spacing:2px;color:#fff}
-    .gallery-card .gallery-mark span{color:var(--cyan)}
-    .gallery-video{position:relative;aspect-ratio:16/9;background:#000}
-    .gallery-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .video-card{display:flex;flex-direction:column;gap:12px}
-    .youtube-player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:18px;border:1px solid #ffffff20;background:#000;box-shadow:0 12px 35px #0005}
-    .youtube-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .tag{display:inline-block;border:1px solid #ffffff25;border-radius:99px;padding:4px 10px;color:var(--cyan);font-size:.78rem}
-    footer{border-top:1px solid #ffffff18;padding:28px 0;color:var(--muted);font-size:.9rem}
-    .music-card{position:fixed;right:14px;bottom:14px;z-index:20;width:min(205px,calc(100vw - 28px));padding:8px;background:#101b2df2;border:1px solid #ffffff30;border-radius:16px;box-shadow:0 12px 35px #0009;backdrop-filter:blur(12px)}
-    .music-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:.78rem}
-    .music-heading strong{color:var(--cyan)}
-    .music-player{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
-    .music-player #unity-player,.music-player iframe{display:block;width:200px;height:200px;border:0}
-    .music-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px}
-    .music-controls button{border:0;border-radius:999px;padding:7px 10px;background:var(--blue);color:#06101d;font-weight:700;cursor:pointer}
-    .music-credit{font-size:.68rem;color:var(--muted)}
-    .music-select{width:100%;margin-top:4px;padding:6px 8px;border-radius:9px;border:1px solid #ffffff30;background:#17243a;color:var(--text);font-size:.75rem}
-    .music-label{font-size:.68rem;color:var(--muted)}
-    .news-list{display:grid;gap:16px}.news-item{background:var(--panel);border:1px solid #ffffff18;border-radius:18px;padding:22px}.news-date{color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.5px}.news-item h3{margin:7px 0}.community-intro{background:linear-gradient(145deg,#142b47,#111b2d);border:1px solid #ffffff20;border-radius:20px;padding:24px;margin:18px 0}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.community-feature{background:var(--panel);border:1px solid #ffffff18;border-radius:16px;padding:18px}.community-feature .emoji{font-size:1.5rem}.access-note{border:1px solid #69e0e855;background:#69e0e810;border-radius:14px;padding:16px;color:var(--muted)}.coming-soon{display:inline-block;border:1px solid #69e0e855;color:var(--cyan);border-radius:99px;padding:4px 10px;font-size:.75rem;font-weight:700}.rank-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rank-list .card{min-height:120px}
-
-    .stats-grid,.achievement-grid,.interactive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .stat-card,.achievement-card,.interactive-card{background:var(--panel);border:1px solid #ffffff18;border-radius:18px;padding:20px}
-    .stat-number{font-size:2rem;font-weight:900;color:var(--cyan);line-height:1.2}
-    .achievement-card{position:relative;overflow:hidden}.achievement-icon{font-size:1.8rem}.achievement-card small{color:var(--muted)}
-    .progress-track{height:10px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:12px 0 6px}.progress-fill{height:100%;width:83.33%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
-    .interactive-card button,.poll-option{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:#06101d;font-weight:800;cursor:pointer;margin:5px 5px 5px 0}
-    .interactive-card button.secondary-action{background:transparent;color:var(--text);border:1px solid #ffffff35}
-    .poll-option{display:block;width:100%;text-align:left;background:#172b45;color:var(--text);border:1px solid #ffffff20}
-    .poll-option:disabled{opacity:.8;cursor:default}.poll-result{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:5px 0 12px}.poll-result span{display:block;height:100%;background:var(--cyan)}
-    .game-score{font-size:2.3rem;font-weight:900;color:var(--cyan)}.secret-message{display:none;margin-top:14px;padding:14px;border:1px solid var(--cyan);border-radius:14px;background:#69e0e810}
-    .mini-note{font-size:.82rem;color:var(--muted)}
-    .secret-zone{display:none;margin-top:18px;padding:20px;border:1px solid var(--cyan);border-radius:18px;background:linear-gradient(145deg,#10243a,#0b1425)}
-    .secret-zone.open{display:block;animation:secretIn .35s ease-out}
-    @keyframes secretIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .secret-games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-    .secret-game{padding:16px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff20}
-    .secret-game h4{margin:0 0 8px}.secret-game input{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff35;background:#080d18;color:white;margin:7px 0}
-    .secret-feedback{min-height:24px;color:var(--cyan);font-size:.88rem;margin-top:8px}
-    .tap-target{min-width:100%;min-height:66px;font-size:1.05rem!important}
-    @media(max-width:720px){.secret-games{grid-template-columns:1fr}}
-    @media(max-width:720px){.stats-grid,.achievement-grid,.interactive-grid{grid-template-columns:1fr}.links{max-height:90px;overflow:auto}}
-
-    @media(max-width:720px){.links{gap:10px;font-size:.82rem}.story{grid-template-columns:1fr}.grid,.gallery{grid-template-columns:1fr}.hero{padding:65px 0 55px}.brand{font-size:1rem}.brand img{width:32px;height:32px}.music-card{right:10px;bottom:10px;width:185px}}
-
-    .music-launch{position:fixed;right:14px;bottom:14px;z-index:22;border:1px solid #ffffff35;border-radius:999px;padding:10px 15px;min-height:40px;background:var(--blue);color:#06101d;font-size:.9rem;font-weight:800;box-shadow:0 6px 20px #0008;cursor:pointer}
-    .music-card{position:fixed;right:14px;bottom:62px;z-index:21;width:min(245px,calc(100vw - 28px));padding:12px;background:#101b2df7;border:1px solid #ffffff30;border-radius:14px;box-shadow:0 12px 35px #0009;backdrop-filter:blur(12px)}
-    .music-card[hidden]{display:none}
-    .music-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.85rem}
-    .music-heading strong{color:var(--cyan)}
-    .music-close{border:0;border-radius:8px;padding:2px 8px;background:#ffffff15;color:var(--text);font-size:1.15rem;cursor:pointer}
-    .music-player{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
-    .music-player #unity-player,.music-player iframe{display:block;width:200px;height:200px;border:0}
-    .music-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-    .music-controls button{border:0;border-radius:999px;padding:8px 12px;background:var(--blue);color:#06101d;font-weight:700;cursor:pointer}
-    .music-credit{font-size:.72rem;color:var(--muted)}
-    .music-select{width:100%;margin-top:4px;padding:7px 8px;border-radius:9px;border:1px solid #ffffff30;background:#17243a;color:var(--text);font-size:.8rem}
-    .music-label{display:block;margin-top:7px;font-size:.72rem;color:var(--muted)}
-    .music-volume{width:100%;margin:7px 0 0;accent-color:var(--blue)}
-    @media(max-width:720px){.music-launch{right:10px;bottom:10px;padding:11px 16px;min-height:42px;font-size:.92rem}.music-card{right:10px;bottom:62px;width:min(245px,calc(100vw - 20px))}}
-    /* Reproductor colocado en el lado izquierdo */
-    .music-launch{left:14px;right:auto}
-    .music-card{left:14px;right:auto}
-    @media(max-width:720px){.music-launch{left:10px;right:auto}.music-card{left:10px;right:auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Web oficial de Minermaster21: vídeos, comunidad, novedades y membresía VIP.">
+<meta name="theme-color" content="#071426">
+<title>Minermaster21 | Web oficial</title>
+<style>
+:root{--bg:#06101e;--panel:#0d1d32;--panel2:#122844;--line:#24415f;--text:#f4f8ff;--muted:#a9bdd3;--blue:#43a5ff;--cyan:#6ce7ef;--gold:#ffd36b;--green:#73e0b0;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123e6870,transparent 35%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#06101eeb;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff16}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:1px;font-size:1.08rem}.brand b{color:var(--blue)}.navlinks{display:flex;gap:17px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:90px 0 76px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #43a5ff25;border-radius:50%;right:-120px;top:10px;box-shadow:0 0 0 35px #43a5ff08,0 0 0 75px #43a5ff05;pointer-events:none}.eyebrow,.kicker{color:var(--cyan);font-size:.76rem;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:1.02;max-width:850px;margin:14px 0}.gradient{background:linear-gradient(90deg,#fff,var(--blue),var(--cyan));background-clip:text;color:transparent}.lead{max-width:690px;color:var(--muted);font-size:1.13rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:11px 18px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#03101d;font-weight:850;box-shadow:0 7px 25px #43a5ff22}.btn.secondary{background:#ffffff08;color:var(--text);border-color:#ffffff30;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}.pill{border:1px solid #ffffff22;background:#ffffff08;color:var(--muted);padding:6px 11px;border-radius:99px;font-size:.8rem}
+section{padding:70px 0}.alt{background:#09182a}.section-head{max-width:720px;margin-bottom:25px}.section-head h2{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:7px 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.two{grid-template-columns:repeat(2,1fr)}.card{background:linear-gradient(145deg,#10233b,#0b192c);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.card h3{margin:5px 0 8px}.icon{font-size:1.8rem}.tag{display:inline-block;color:var(--cyan);border:1px solid #6ce7ef55;border-radius:99px;padding:3px 9px;font-size:.72rem;font-weight:800}.video-frame{aspect-ratio:16/9;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000}.video-frame iframe{width:100%;height:100%;border:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stat strong{font-size:2rem;color:var(--cyan);display:block}.stat small{color:var(--muted)}
+.community-banner{padding:24px;border-radius:22px;border:1px solid #43a5ff55;background:linear-gradient(120deg,#12365b,#10213a 65%,#102d3e);margin-bottom:20px}.community-banner h3{margin:0 0 6px}.community-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:99px;padding:8px 13px}.tab.active{background:var(--blue);color:#06101e;border-color:var(--blue);font-weight:850}.feed{display:grid;gap:13px}.post{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:17px}.post-top{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#237bc4,#5ce1e8);color:#03101d;font-weight:900}.post time{display:block;color:var(--muted);font-size:.75rem}.post p{margin:13px 0}.post-actions{display:flex;gap:9px;flex-wrap:wrap}.small-btn{background:#ffffff0b;border:1px solid #ffffff20;color:var(--text);border-radius:10px;padding:7px 11px}.small-btn:hover{border-color:var(--blue)}.compose textarea,.compose input,.compose select,.form-field{width:100%;background:#071426;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;outline:none}.compose textarea{min-height:95px;resize:vertical}.compose label{font-size:.83rem;color:var(--muted);display:block;margin:10px 0 5px}.notice{font-size:.82rem;color:var(--muted);padding:13px;border:1px solid #6ce7ef44;background:#6ce7ef0b;border-radius:13px}.exclusive{border-color:#a98336;background:linear-gradient(145deg,#322913,#17233a)}.price{font-size:2.1rem;font-weight:950;line-height:1.2}.price span{font-size:.85rem;color:var(--muted);font-weight:500}.price-card{position:relative;overflow:hidden}.price-card.featured{border-color:#d6aa4c;box-shadow:0 0 0 1px #d6aa4c33,0 20px 55px #0006}.ribbon{position:absolute;right:-34px;top:17px;transform:rotate(35deg);background:var(--gold);color:#211605;font-size:.7rem;font-weight:950;padding:5px 42px}.checklist{padding-left:20px;color:var(--muted)}.checklist li{margin:7px 0}.store-note{border:1px solid #d6aa4c55;background:#d6aa4c0c;border-radius:15px;padding:15px;color:var(--muted);font-size:.88rem;margin-top:18px}
+.news{display:grid;gap:13px}.news article{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px}.news time{color:var(--cyan);font-size:.78rem;font-weight:800}.gamebox{text-align:center}.game-score{font-size:2.5rem;font-weight:950;color:var(--cyan)}footer{border-top:1px solid #ffffff1c;padding:30px 0;color:var(--muted);font-size:.9rem}.footerline{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(500px,100%);background:#0d1d32;border:1px solid var(--line);border-radius:20px;padding:22px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#ffffff12;border:0;color:white;border-radius:9px;padding:6px 11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;background:#e8f6ff;color:#071426;border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);display:none;max-width:90%;font-weight:750}.toast.show{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}@keyframes float{50%{transform:translateY(-8px)}}.float{animation:float 4s ease-in-out infinite}
+@media(max-width:800px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:12px}.grid,.stats{grid-template-columns:1fr 1fr}.community-layout{grid-template-columns:1fr}.hero{padding:65px 0 55px}}
+@media(max-width:540px){.grid,.two,.stats{grid-template-columns:1fr}.hero h1{font-size:2.8rem}section{padding:52px 0}.card{padding:18px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#inicio"><img src="https://unavatar.io/youtube/@Minermaster21" alt="Foto de perfil de Minermaster21" onerror="this.style.display='none'"><span>MINERMASTER21</span></a>
-      <div class="links">
-        <a href="#historia">Mi historia</a><a href="#videos">Vídeos</a><a href="#noticias">Noticias</a><a href="#logros">Logros</a><a href="#juega">Minijuegos</a><a href="#comunidad">Comunidad</a><a href="#galeria">Galería</a><a href="#proyectos">Proyectos</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
+<header><div class="wrap nav">
+<a class="brand" href="#inicio">🐬 <b>MINERMASTER21</b></a>
+<nav class="navlinks" aria-label="Navegación principal">
+<a href="#videos">Vídeos</a><a href="#comunidad">Comunidad</a><a href="#vip">VIP</a><a href="#noticias">Noticias</a><a href="#logros">Logros</a>
+</nav></div></header>
 <main>
-  <section class="hero" id="inicio">
-    <div class="wrap">
-      <div class="eyebrow">Creador de contenido · Desde 2023</div>
-      <h1>Bienvenidos a la web de <span>Minermaster21.</span></h1>
-      <p class="lead">Humor, vídeos, ideas y proyectos. Este es mi espacio oficial para compartir lo que hago y el camino que estoy construyendo como creador.</p>
-      <div class="actions">
-        <!-- Sustituye # por el enlace real de tu canal -->
-        <a class="btn" href="#videos">Ver mis vídeos</a>
-        <a class="btn secondary" href="#historia">Conocer mi historia</a>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="inicio"><div class="wrap">
+<div class="eyebrow">Web oficial · Creador desde 2023</div>
+<h1>Bienvenido al universo <span class="gradient">Minermaster21.</span></h1>
+<p class="lead">Vídeos, humor, directos y una comunidad para compartir ideas. Entra, participa y forma parte de esta aventura.</p>
+<div class="actions"><a class="btn" href="#comunidad">💬 Entrar a la comunidad</a><a class="btn secondary" href="https://www.youtube.com/@Minermaster21" target="_blank" rel="noopener">▶ Ver canal de YouTube</a></div>
+<div class="hero-pills"><span class="pill">🎮 Gaming y humor</span><span class="pill">🔵 Estilo azul y blanco</span><span class="pill">🐬 Comunidad abierta</span></div>
+</div></section>
 
-  <section id="historia">
-    <div class="wrap">
-      <div class="section-label">Quién soy</div>
-      <h2>Mi historia</h2>
-      <div class="story">
-        <div>
-          <p>¡Hola! Soy <strong>Diego Sanchez</strong>, aunque por aquí seguramente me conocerás como <strong>Minermaster21</strong>. Mis raíces están en Cuba y mi aventura creando contenido comenzó el <strong>6 de septiembre de 2023</strong>. Desde pequeño me han gustado los videojuegos, el fútbol y, sobre todo, compartir buenos momentos.</p>
-          <p>Actualmente tengo <strong>13 años</strong>, cumplo años el <strong>6 de marzo</strong> y mido <strong>1,82 m</strong>.</p>
-          <p>Este camino no empezó a la primera: antes tuve otro canal que acabé perdiendo. Pero no quería rendirme, así que volví con un Short llamado <strong>«Estamos de vuelta»</strong>. Y así comenzó una nueva etapa.</p>
-          <p>En el camino me han inspirado creadores como Vegetta, Fernanfloo y Karmaland, aunque quien más me animó a dar el paso fue Germán. Sus vídeos me demostraron lo divertido que podía ser crear contenido.</p>
-          <p>Mi primer vídeo largo fue <strong>«Construyendo una ciudad»</strong>, que hice junto a <strong>SoyNattoff</strong>, mi primer colaborador. Fue uno de esos primeros pasos que siempre se recuerdan.</p>
-          <p>Y sí, hasta mi nombre tiene una historia: <strong>«21»</strong> viene del nombre que usaba mi primo en Minecraft; <strong>«Miner»</strong> nació de un antiguo usuario que tuve en Zapya y, cuando aprendí algo más de inglés, le añadí <strong>«Master»</strong>. Con el tiempo, aquel nombre terminó convirtiéndose en mi marca.</p>
-          <p>Ahora comparto principalmente vídeos de humor, pero los videojuegos siguen muy presentes en mis planes. Me gustaría retomarlos con más fuerza cuando tenga un ordenador y pueda crear el contenido tal y como lo imagino. Esto todavía está empezando: ¡hay muchas ideas y aventuras por delante!</p>
-        </div>
-        <aside class="quote">
-          <div class="section-label">Mi sueño</div>
-          <p>«Conocer en persona a alguien que me haya apoyado desde el principio y, algún día, alcanzar el millón de suscriptores».</p>
-          <p class="muted" style="font-size:.9rem;margin-bottom:0">Gracias a quienes forman parte de este camino.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
+<section id="videos" class="alt"><div class="wrap">
+<div class="section-head"><div class="kicker">Contenido</div><h2>Mis vídeos</h2><p class="muted">Ponte al día con los vídeos y Shorts del canal.</p></div>
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed?listType=playlist&amp;list=UUZcRF0BA1MjqbuzeFhusd5A" title="Vídeos de Minermaster21" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="actions"><a class="btn" href="https://www.youtube.com/@Minermaster21/videos" target="_blank" rel="noopener">Todos los vídeos ↗</a><a class="btn secondary" href="https://www.youtube.com/@Minermaster21/shorts" target="_blank" rel="noopener">Ver Shorts ↗</a></div>
+</div></section>
 
-  <section id="videos" style="background:#0c1422">
-    <div class="wrap">
-      <div class="section-label">Contenido</div>
-      <h2>Mis vídeos</h2>
-      <p class="muted">Aquí puedes destacar tus vídeos favoritos. Sustituye cada espacio por el enlace o la miniatura de un vídeo tuyo.</p>
-      <p class="muted">Aquí aparecen las publicaciones públicas de mi canal. La lista se actualiza automáticamente cuando subo nuevos vídeos.</p>
-      <div class="youtube-player">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed?listType=playlist&list=UUZcRF0BA1MjqbuzeFhusd5A"
-          title="Todos los vídeos de Minermaster21"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
-      </div>
-      <div class="actions">
-        <a class="btn" href="https://www.youtube.com/@Minermaster21/videos" target="_blank" rel="noopener">Ver todos los vídeos en YouTube</a>
-        <a class="btn secondary" href="https://www.youtube.com/@Minermaster21/shorts" target="_blank" rel="noopener">Ver mis Shorts</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="galeria">
-    <div class="wrap">
-      <div class="section-label">Momentos y recuerdos</div>
-      <h2>Galería</h2>
-      <p class="muted">Imágenes públicas de la marca Minermaster21 y una vista previa de tus publicaciones. La galería utiliza tu identidad de YouTube, no fotografías personales privadas.</p>
-      <div class="gallery">
-        <article class="gallery-card">
-          <img src="https://unavatar.io/youtube/@Minermaster21" alt="Imagen de perfil pública de Minermaster21" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="gallery-mark" style="display:none">MINER<span>MASTER21</span></div>
-          <div class="gallery-caption"><strong>Mi canal</strong><br>Imagen de perfil pública de YouTube</div>
-        </article>
-        <article class="gallery-card">
-          <div class="gallery-video">
-            <iframe src="https://www.youtube-nocookie.com/embed?listType=playlist&amp;list=UUZcRF0BA1MjqbuzeFhusd5A" title="Miniaturas y vídeos de Minermaster21" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <div class="gallery-caption"><strong>Mis vídeos</strong><br>Vista previa de mis publicaciones</div>
-        </article>
-        <a class="gallery-card" href="https://www.youtube.com/@Minermaster21/shorts" target="_blank" rel="noopener">
-          <div class="gallery-mark">SHORTS <span>↗</span></div>
-          <div class="gallery-caption"><strong>Mis Shorts</strong><br>Ver los vídeos cortos del canal</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="comunidad">
-    <div class="wrap">
-      <div class="section-label">Únete a la comunidad</div>
-      <h2>Mis redes y directos</h2>
-      <p class="muted">Sígueme y acompáñame en mis directos. Suelo hacerlos a las <strong>19:00 (hora de España)</strong>.</p>
-      <div class="grid">
-        <article class="card"><h3>Canal de WhatsApp</h3><p class="muted">Novedades y avisos del canal.</p><a class="btn" href="https://whatsapp.com/channel/0029Vb7H3O46BIEkmr5MKM40" target="_blank" rel="noopener">Entrar al canal</a></article>
-        <article class="card"><h3>Discord</h3><p class="muted">Únete y comparte con la comunidad.</p><a class="btn" href="https://discord.gg/utj6YKWKn" target="_blank" rel="noopener">Unirme a Discord</a></article>
-        <article class="card"><h3>Twitch</h3><p class="muted">Directos a las 19:00, hora de España.</p><a class="btn" href="https://www.twitch.tv/minermaster21" target="_blank" rel="noopener">Ver mis directos</a></article>
-        <article class="card"><h3>Kick</h3><p class="muted">También puedes seguir mis directos en Kick.</p><a class="btn" href="https://kick.com/minermaster21" target="_blank" rel="noopener">Ver mi canal de Kick</a></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="noticias" style="background:#0c1422">
-    <div class="wrap">
-      <div class="section-label">Últimas novedades</div>
-      <h2>Noticias de MINERMASTER21</h2>
-      <div class="news-list">
-        <article class="news-item">
-          <div class="news-date">MIÉRCOLES · 11 DE NOVIEMBRE DE 2026</div>
-          <h3>¡Ya está MINERMASTER21 en Kick!</h3>
-          <p class="muted">El miércoles 11 de noviembre por la tarde, MINERMASTER21 realizó su primer directo en Kick, comenzando una nueva etapa como creador de contenido en esta plataforma. ¡Esto es solo el comienzo!</p>
-          <a class="btn" href="https://kick.com/minermaster21" target="_blank" rel="noopener">Visitar Kick</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="comunidad-publicaciones">
-    <div class="wrap">
-      <div class="section-label">Un espacio para la comunidad</div>
-      <h2>Comunidad MINERMASTER21</h2>
-      <p class="muted">Un lugar para compartir novedades, fotos y publicaciones con otros miembros.</p>
-      <div class="community-intro">
-        <span class="coming-soon">ACCESO PRIVADO · EN PREPARACIÓN</span>
-        <h3>Tu comunidad, tus publicaciones</h3>
-        <p class="muted">No será un chat: funcionará como un muro de publicaciones, al estilo de una red social. Los miembros podrán escribir publicaciones, subir fotos, dar Me gusta y comentar.</p>
-        <p><strong>¿Quién podrá entrar?</strong></p>
-        <ul class="muted">
-          <li>Miembros del canal.</li>
-          <li>Las 10 personas ganadoras del sorteo de acceso.</li>
-          <li>Algunas personas invitadas por MINERMASTER21 desde el principio.</li>
-        </ul>
-      </div>
-      <div class="community-grid">
-        <article class="community-feature"><div class="emoji">📝</div><h3>Publicaciones</h3><p class="muted">Comparte textos y novedades en tu propio perfil.</p></article>
-        <article class="community-feature"><div class="emoji">📸</div><h3>Fotos</h3><p class="muted">Añade imágenes a tus publicaciones.</p></article>
-        <article class="community-feature"><div class="emoji">❤️</div><h3>Me gusta</h3><p class="muted">Reacciona a las publicaciones de otros miembros.</p></article>
-        <article class="community-feature"><div class="emoji">💬</div><h3>Comentarios</h3><p class="muted">Responde y conversa debajo de cada publicación.</p></article>
-        <article class="community-feature"><div class="emoji">👤</div><h3>Perfiles</h3><p class="muted">Cada miembro tendrá su perfil y sus publicaciones.</p></article>
-        <article class="community-feature"><div class="emoji">🛡️</div><h3>Administración</h3><p class="muted">El administrador podrá gestionar accesos y moderar publicaciones.</p></article>
-      </div>
-      <div class="access-note" style="margin-top:18px"><strong>Importante:</strong> este apartado muestra el diseño y las funciones previstas. Para que las cuentas, las fotos, los comentarios y los Me gusta funcionen de verdad para todos los visitantes, hay que conectar un servicio seguro de usuarios y base de datos. No se habilita el acceso público hasta configurar esa protección.</div>
-    </div>
-  </section>
-
-  <section id="clasificacion" style="background:#0c1422">
-    <div class="wrap">
-      <div class="section-label">La comunidad compite y participa</div>
-      <h2>Clasificaciones</h2>
-      <div class="rank-list">
-        <article class="card"><h3>🏆 Miembros destacados</h3><p class="muted">Próximamente</p></article>
-        <article class="card"><h3>⭐ Publicaciones populares</h3><p class="muted">Próximamente</p></article>
-        <article class="card"><h3>🎉 Eventos y sorteos</h3><p class="muted">Próximamente</p></article>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="logros">
-    <div class="wrap">
-      <div class="section-label">El camino del canal</div>
-      <h2>Mis logros y objetivos</h2>
-      <div class="stats-grid">
-        <article class="stat-card"><div class="stat-number">2023</div><strong>El comienzo</strong><p class="muted">Año en el que comenzó esta aventura.</p></article>
-        <article class="stat-card"><div class="stat-number">1.000</div><strong>Primer gran hito</strong><p class="muted">Una meta importante ya alcanzada.</p></article>
-        <article class="stat-card"><div class="stat-number">1.200</div><strong>Siguiente objetivo</strong><p class="muted">¡Vamos a por la siguiente meta!</p></article>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <strong>Camino hacia los 1.200 suscriptores</strong>
-        <div class="progress-track" role="img" aria-label="Progreso ilustrativo hacia el objetivo de 1.200 suscriptores"><div class="progress-fill"></div></div>
-        <p class="mini-note">Barra ilustrativa: actualiza el porcentaje cuando quieras desde el código de la web. No es un contador conectado en directo.</p>
-      </div>
-      <div class="achievement-grid" style="margin-top:16px">
-        <article class="achievement-card"><div class="achievement-icon">🏁</div><h3>Empezar en YouTube</h3><small>Septiembre de 2023</small></article>
-        <article class="achievement-card"><div class="achievement-icon">🎬</div><h3>Primer vídeo largo</h3><small>«Construyendo una ciudad»</small></article>
-        <article class="achievement-card"><div class="achievement-icon">🌟</div><h3>1.000 suscriptores</h3><small>Un paso enorme para el canal</small></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="juega" style="background:#0c1422">
-    <div class="wrap">
-      <div class="section-label">Zona interactiva</div>
-      <h2>¡Participa en MINERMASTER21!</h2>
-      <div class="interactive-grid">
-        <article class="interactive-card">
-          <div class="emoji">🎮</div><h3>Minijuego: prueba tu suerte</h3>
-          <p class="muted">Pulsa el botón y descubre tu resultado. Tu mejor puntuación se guarda en este dispositivo.</p>
-          <div class="game-score" id="game-score">0</div>
-          <button id="play-game" type="button">Jugar</button>
-          <p class="mini-note" id="game-best">Récord local: 0</p>
-        </article>
-        <article class="interactive-card">
-          <div class="emoji">🗳️</div><h3>¿Qué contenido prefieres?</h3>
-          <p class="muted">Vota por tu tipo de vídeo favorito.</p>
-          <div id="poll-options">
-            <button class="poll-option" data-choice="Gaming">🎮 Gaming</button>
-            <button class="poll-option" data-choice="Humor">😂 Humor</button>
-            <button class="poll-option" data-choice="Retos y curiosidades">🔥 Retos y curiosidades</button>
-          </div>
-          <div id="poll-feedback" class="mini-note" aria-live="polite">La votación se guarda solo en este dispositivo.</div>
-        </article>
-        <article class="interactive-card">
-          <div class="emoji">🔐</div><h3>El rincón secreto</h3>
-          <p class="muted">Hay un pequeño guiño escondido para quienes conocen la historia del nombre.</p>
-          <label for="secret-code" class="mini-note">Introduce el código:</label>
-          <input id="secret-code" type="text" maxlength="12" placeholder="Código" style="display:block;width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #ffffff35;background:#080d18;color:white">
-          <button id="secret-submit" type="button">Desbloquear</button>
-          <div class="secret-message" id="secret-message">
-            🎉 ¡Encontraste el secreto! El 21 también forma parte de la historia de MINERMASTER21.
-          </div>
-          <div class="secret-zone" id="secret-zone" aria-live="polite">
-            <div class="section-label">ACCESO DESBLOQUEADO</div>
-            <h3>🕵️ ZONA SECRETA MINERMASTER21</h3>
-            <p class="muted">¡Has encontrado la entrada oculta! Aquí tienes tres minijuegos. Los récords se guardan en este dispositivo.</p>
-            <div class="secret-games">
-              <article class="secret-game">
-                <h4>⚡ 1. Pulsa rápido</h4>
-                <p class="mini-note">Pulsa el botón tantas veces como puedas en 10 segundos.</p>
-                <div class="game-score" id="tap-score">0</div>
-                <button type="button" id="tap-start">Empezar</button>
-                <button type="button" class="tap-target" id="tap-button" disabled>¡PULSA!</button>
-                <p class="secret-feedback" id="tap-feedback">¿Cuántos clics conseguirás?</p>
-                <p class="mini-note" id="tap-best">Récord: 0</p>
-              </article>
-              <article class="secret-game">
-                <h4>🔢 2. Adivina el número</h4>
-                <p class="mini-note">Estoy pensando en un número del 1 al 20. ¡Tienes 5 intentos!</p>
-                <input id="guess-input" type="number" min="1" max="20" inputmode="numeric" placeholder="Tu número">
-                <button type="button" id="guess-submit">Probar</button>
-                <button type="button" class="secondary-action" id="guess-reset">Nuevo número</button>
-                <p class="secret-feedback" id="guess-feedback">¡A jugar!</p>
-                <p class="mini-note" id="guess-attempts">Intentos: 0/5</p>
-              </article>
-              <article class="secret-game">
-                <h4>🧠 3. Memoria de emojis</h4>
-                <p class="mini-note">Memoriza la secuencia y repítela en el mismo orden.</p>
-                <div class="game-score" id="memory-sequence">❔ ❔ ❔</div>
-                <input id="memory-input" type="text" maxlength="3" placeholder="Escribe 3 emojis: 🍎⭐🚀">
-                <button type="button" id="memory-check">Comprobar</button>
-                <button type="button" class="secondary-action" id="memory-new">Otra secuencia</button>
-                <p class="secret-feedback" id="memory-feedback">Pulsa «Otra secuencia» para empezar.</p>
-              </article>
-            </div>
-          </div>
-          <p class="mini-note">Nota: el código es un secreto de juego, no una contraseña de seguridad. Los récords son locales y no se comparten entre visitantes.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="proyectos" style="background:#0c1422">
-    <div class="wrap">
-      <div class="section-label">Lo que viene</div>
-      <h2>Mis proyectos</h2>
-      <div class="grid">
-        <article class="card"><h3>Más vídeos de humor</h3><p class="muted">Seguir probando ideas y formatos para entretener a la comunidad.</p></article>
-        <article class="card"><h3>Regreso al gaming</h3><p class="muted">Retomar los vídeos de videojuegos cuando tenga el equipo adecuado.</p></article>
-        <article class="card"><h3>Nuevas colaboraciones</h3><p class="muted">Conocer a otros creadores y hacer proyectos juntos.</p></article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<button class="music-launch" id="music-open" type="button" aria-expanded="false" aria-controls="music-panel">♫ Música</button>
-<aside class="music-card" id="music-panel" aria-label="Reproductor de música de fondo" hidden>
-  <div class="music-heading">
-    <strong>Música de fondo</strong>
-    <button class="music-close" id="music-close" type="button" aria-label="Cerrar reproductor">×</button>
-  </div>
-  <label class="music-label" for="music-track">Canción</label>
-  <select class="music-select" id="music-track" aria-label="Elegir canción">
-    <option value="n8X9_MgEdCg" data-credit="TheFatRat · Unity">Unity — TheFatRat</option>
-    <option value="K4DyBUG242c" data-credit="Cartoon, Jéja y Daniel Levi · NCS">On &amp; On — Cartoon, Jéja y Daniel Levi</option>
-  </select>
-  <div class="music-player" aria-hidden="true"><div id="unity-player"></div></div>
-  <div class="music-controls">
-    <button id="music-toggle" type="button" disabled>Preparando…</button>
-    <span class="music-credit" id="music-credit">TheFatRat</span>
-  </div>
-  <label class="music-label" for="music-volume">Volumen</label>
-  <input class="music-volume" id="music-volume" type="range" min="0" max="30" value="12">
+<section id="comunidad"><div class="wrap">
+<div class="section-head"><div class="kicker">Conecta con otros seguidores</div><h2>La comunidad Minermaster21</h2><p class="muted">Un espacio para publicar, compartir vídeos y conversar. El diseño ya está preparado; para que todos los usuarios vean las mismas publicaciones hace falta conectar un servicio de cuentas y base de datos.</p></div>
+<div class="community-banner"><h3>🌐 ¡Todo el mundo puede unirse!</h3><p class="muted">Crea tu perfil, comparte tus ideas y descubre lo que publica la comunidad. La zona VIP tendrá espacios y publicaciones exclusivos.</p></div>
+<div class="community-layout">
+<div>
+<div class="tabs"><button class="tab active" data-feed="all">Todo</button><button class="tab" data-feed="announcements">Anuncios</button><button class="tab" data-feed="members">Miembros</button></div>
+<div class="feed" id="feed">
+<article class="post" data-kind="announcements"><div class="post-top"><div class="avatar">M21</div><div><strong>Minermaster21</strong><time>Anuncio oficial · Publicación de ejemplo</time></div><span class="tag">OFICIAL</span></div><p>¡Bienvenidos a la nueva comunidad! Aquí podremos compartir novedades, ideas y vídeos. 🐬</p><div class="post-actions"><button class="small-btn like">♡ Me gusta <span>0</span></button><button class="small-btn" data-demo="Los comentarios estarán disponibles cuando se conecte el servicio de comunidad.">💬 Comentar</button></div></article>
+<article class="post" data-kind="members"><div class="post-top"><div class="avatar">🎮</div><div><strong>Publicación de ejemplo</strong><time>Vista previa de la comunidad</time></div></div><p>¡Comparte aquí tus mejores momentos de gaming, tus creaciones y tus ideas para próximos vídeos!</p><div class="post-actions"><button class="small-btn like">♡ Me gusta <span>0</span></button><button class="small-btn" data-demo="Los comentarios estarán disponibles cuando se conecte el servicio de comunidad.">💬 Comentar</button></div></article>
+</div>
+</div>
+<aside class="card compose"><h3>✍️ Crear publicación</h3><p class="muted">Vista previa del formulario. No publiques información personal.</p>
+<label for="post-name">Nombre público</label><input id="post-name" maxlength="24" placeholder="Tu nombre de usuario">
+<label for="post-text">¿Qué quieres compartir?</label><textarea id="post-text" maxlength="500" placeholder="Escribe algo para la comunidad..."></textarea>
+<label for="post-link">Enlace a un vídeo (opcional)</label><input id="post-link" type="url" placeholder="https://youtu.be/...">
+<label for="post-media">Foto o vídeo</label><input id="post-media" type="file" accept="image/*,video/mp4,video/webm">
+<p class="notice">La subida real de archivos y las publicaciones compartidas se activarán al conectar almacenamiento, inicio de sesión y moderación. Este prototipo no envía tus archivos a ningún servidor.</p>
+<button class="btn" id="preview-post" type="button">Vista previa</button>
 </aside>
+</div>
+<div class="notice" style="margin-top:18px">🛡️ La comunidad necesitará moderación, reportes, bloqueo de usuarios y límites de subida. No incluirá mensajes privados entre desconocidos en su primera versión.</div>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <strong>MINERMASTER21</strong>
-    <p>Una marca personal de creación de contenido.</p>
-    <p>© Minermaster21 · Página personal. Todos los derechos reservados.</p>
-  </div>
-</footer>
+<section class="alt" id="vip"><div class="wrap">
+<div class="section-head"><div class="kicker">Apoya el canal</div><h2>Hazte miembro VIP 👑</h2><p class="muted">Dos modalidades, con los mismos beneficios. Los saludos personalizados están incluidos en VIP y no se venden aparte.</p></div>
+<div class="grid two">
+<article class="card price-card"><h3>VIP mensual</h3><div class="price">2,75 € <span>/ mes</span></div><p class="muted">Renovación mensual.</p><ul class="checklist"><li>Insignia VIP en tu perfil.</li><li>Acceso a la zona y publicaciones VIP.</li><li>Contenido y novedades exclusivas.</li><li>Encuestas especiales.</li><li>Saludos personalizados incluidos.</li></ul><button class="btn vip-button" data-plan="mensual" type="button">Elegir VIP mensual</button></article>
+<article class="card price-card featured"><span class="ribbon">AHORRA</span><h3>VIP anual</h3><div class="price">29,99 € <span>/ año</span></div><p class="muted">Equivale a unos 2,50 € al mes.</p><ul class="checklist"><li>Todos los beneficios VIP.</li><li>Un único pago anual.</li><li>Ahorro frente a pagar cada mes.</li><li>Saludos personalizados incluidos.</li></ul><button class="btn vip-button" data-plan="anual" type="button">Elegir VIP anual</button></article>
+</div>
+<div class="store-note"><strong>Pagos todavía desactivados.</strong> Esta tienda es una maqueta visual: no recoge dinero ni datos bancarios. Para vender suscripciones reales habrá que configurar un proveedor de pagos, condiciones, cancelaciones y gestión de clientes con ayuda de tu madre, padre o tutor legal. No se debe activar la venta hasta tenerlo preparado.</div>
+</div></section>
+
+<section id="noticias"><div class="wrap">
+<div class="section-head"><div class="kicker">Novedades</div><h2>Noticias del canal</h2><p class="muted">Avisos y novedades de Minermaster21.</p></div>
+<div class="news">
+<article><time>CANAL OFICIAL</time><h3>¡Minermaster21 también está en Kick!</h3><p class="muted">Puedes seguir los directos y novedades desde el canal de Kick.</p><a class="btn secondary" href="https://kick.com/minermaster21" target="_blank" rel="noopener">Visitar Kick ↗</a></article>
+<article><time>COMUNIDAD</time><h3>Se prepara una nueva etapa</h3><p class="muted">La comunidad, la zona VIP y nuevas funciones forman parte de los próximos pasos de la web.</p></article>
+</div>
+</div></section>
+
+<section class="alt" id="logros"><div class="wrap">
+<div class="section-head"><div class="kicker">El camino del canal</div><h2>Logros y objetivos</h2><p class="muted">Un recorrido que sigue creciendo. Las cifras se actualizarán cuando se comprueben.</p></div>
+<div class="stats"><article class="card stat"><strong>2023</strong><b>Comienzo del canal</b><small>6 de septiembre</small></article><article class="card stat"><strong>1.000+</strong><b>Primer gran hito</b><small>Meta alcanzada</small></article><article class="card stat"><strong>1.200</strong><b>Próximo objetivo</b><small>¡Vamos a por ello!</small></article></div>
+<div class="grid" style="margin-top:17px"><article class="card"><div class="icon">🏁</div><h3>Empezar en YouTube</h3><p class="muted">Septiembre de 2023.</p></article><article class="card"><div class="icon">🎬</div><h3>Primer vídeo largo</h3><p class="muted">«Construyendo una ciudad».</p></article><article class="card"><div class="icon">🌟</div><h3>1.000 suscriptores</h3><p class="muted">Un paso enorme para el canal.</p></article></div>
+</div></section>
+
+<section id="redes"><div class="wrap">
+<div class="section-head"><div class="kicker">Encuéntrame</div><h2>Mis redes y directos</h2><p class="muted">Sigue las cuentas oficiales de Minermaster21.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">▶️</div><h3>YouTube</h3><p class="muted">Vídeos, Shorts y novedades.</p><a class="btn secondary" href="https://www.youtube.com/@Minermaster21" target="_blank" rel="noopener">Abrir canal ↗</a></article>
+<article class="card"><div class="icon">🟢</div><h3>WhatsApp</h3><p class="muted">Canal de novedades.</p><a class="btn secondary" href="https://whatsapp.com/channel/0029Vb7H3O46BIEkmr5MKM40" target="_blank" rel="noopener">Seguir canal ↗</a></article>
+<article class="card"><div class="icon">💬</div><h3>Discord</h3><p class="muted">Comunidad y conversación.</p><a class="btn secondary" href="https://discord.gg/utj6YKWKn" target="_blank" rel="noopener">Unirme ↗</a></article>
+<article class="card"><div class="icon">🟣</div><h3>Twitch</h3><p class="muted">Directos a las 19:30, hora de España.</p><a class="btn secondary" href="https://www.twitch.tv/minermaster21" target="_blank" rel="noopener">Ver Twitch ↗</a></article>
+<article class="card"><div class="icon">🟩</div><h3>Kick</h3><p class="muted">También puedes seguirme aquí.</p><a class="btn secondary" href="https://kick.com/minermaster21" target="_blank" rel="noopener">Ver Kick ↗</a></article>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap footerline"><div><strong>🐬 MINERMASTER21</strong><br>Web oficial del canal.</div><div>© Minermaster21 · Comunidad y contenido</div></div></footer>
+
+<div class="modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><div class="modal-head"><h3 id="modal-title">Vista previa</h3><button class="close" id="close-modal" type="button">Cerrar</button></div><div id="preview-content"></div><p class="notice">Esta publicación solo se muestra como demostración en tu navegador. Todavía no se comparte con otros usuarios.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  let unityPlayer;
-  let musicPlaying = false;
-  let musicReady = false;
-  const musicButton = document.getElementById('music-toggle');
-  const musicTrack = document.getElementById('music-track');
-  const musicCredit = document.getElementById('music-credit');
-  const musicOpen = document.getElementById('music-open');
-  const musicPanel = document.getElementById('music-panel');
-  const musicClose = document.getElementById('music-close');
-  const musicVolume = document.getElementById('music-volume');
-
-  function setMusicPanel(open) {
-    musicPanel.hidden = !open;
-    musicOpen.setAttribute('aria-expanded', String(open));
-  }
-  musicOpen.addEventListener('click', function () {
-    setMusicPanel(musicPanel.hidden);
-  });
-  musicClose.addEventListener('click', function () {
-    setMusicPanel(false);
-  });
-  musicVolume.addEventListener('input', function () {
-    if (musicReady && unityPlayer) unityPlayer.setVolume(Number(musicVolume.value));
-  });
-
-  // El reproductor de YouTube queda fuera de la pantalla: solo se muestra
-  // este pequeño control, nunca la imagen del videoclip.
-  window.onYouTubeIframeAPIReady = function () {
-    unityPlayer = new YT.Player('unity-player', {
-      width: '200',
-      height: '200',
-      videoId: musicTrack.value,
-      playerVars: {
-        playsinline: 1,
-        controls: 0,
-        rel: 0,
-        modestbranding: 1,
-        fs: 0,
-        disablekb: 1
-      },
-      events: {
-        onReady: function (event) {
-          musicReady = true;
-          event.target.setVolume(Number(musicVolume.value));
-          musicButton.disabled = false;
-          musicButton.textContent = 'Reproducir música';
-          musicButton.setAttribute('aria-label', 'Reproducir música de fondo');
-        },
-        onStateChange: function (event) {
-          musicPlaying = event.data === YT.PlayerState.PLAYING;
-          musicButton.textContent = musicPlaying ? 'Pausar música' : 'Reproducir música';
-          musicButton.setAttribute('aria-label', musicPlaying ? 'Pausar música de fondo' : 'Reproducir música de fondo');
-        },
-        onError: function () {
-          musicReady = false;
-          musicButton.disabled = true;
-          musicButton.textContent = 'Música no disponible';
-        }
-      }
-    });
-  };
-
-  musicTrack.addEventListener('change', function () {
-    if (!musicReady || !unityPlayer) return;
-    unityPlayer.loadVideoById(musicTrack.value);
-    unityPlayer.setVolume(Number(musicVolume.value));
-    musicCredit.textContent = musicTrack.options[musicTrack.selectedIndex].dataset.credit || '';
-    musicPlaying = true;
-  });
-
-  musicButton.addEventListener('click', function () {
-    if (!musicReady || !unityPlayer) return;
-    if (musicPlaying) unityPlayer.pauseVideo();
-    else unityPlayer.playVideo();
-  });
-
-  const youtubeApi = document.createElement('script');
-  youtubeApi.src = 'https://www.youtube.com/iframe_api';
-  youtubeApi.async = true;
-  document.head.appendChild(youtubeApi);
+const toast=document.getElementById('toast');
+function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');const filter=tab.dataset.feed;document.querySelectorAll('#feed .post').forEach(post=>post.hidden=filter!=='all'&&post.dataset.kind!==filter)}));
+document.querySelectorAll('.like').forEach(button=>button.addEventListener('click',()=>{const count=button.querySelector('span');let n=Number(count.textContent);n++;count.textContent=n;button.firstChild.textContent='♥ Me gusta '}));
+document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>showToast(button.dataset.demo)));
+document.getElementById('preview-post').addEventListener('click',()=>{const name=document.getElementById('post-name').value.trim()||'Visitante';const body=document.getElementById('post-text').value.trim();const link=document.getElementById('post-link').value.trim();const file=document.getElementById('post-media').files[0];if(!body&&!link&&!file){showToast('Escribe algo o añade un enlace para ver la vista previa.');return}const target=document.getElementById('preview-content');target.innerHTML='';const h=document.createElement('p');h.innerHTML='<strong></strong>';h.querySelector('strong').textContent=name;target.appendChild(h);if(body){const p=document.createElement('p');p.textContent=body;target.appendChild(p)}if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Abrir vídeo enlazado ↗';a.className='btn secondary';target.appendChild(a)}if(file){const p=document.createElement('p');p.textContent='Archivo seleccionado: '+file.name+' (no se ha subido)';target.appendChild(p)}document.getElementById('preview-modal').classList.add('open')});
+document.getElementById('close-modal').addEventListener('click',()=>document.getElementById('preview-modal').classList.remove('open'));
+document.getElementById('preview-modal').addEventListener('click',e=>{if(e.target.id==='preview-modal')e.currentTarget.classList.remove('open')});
+document.querySelectorAll('.vip-button').forEach(button=>button.addEventListener('click',()=>showToast('La opción VIP '+button.dataset.plan+' está diseñada, pero los pagos aún no están activados.')));
 </script>
-
-<script>
-  // Minijuego: puntuación aleatoria y récord guardado localmente.
-  const gameScore = document.getElementById('game-score');
-  const gameBest = document.getElementById('game-best');
-  const playGame = document.getElementById('play-game');
-  let bestScore = Number(localStorage.getItem('mm21-best-score') || 0);
-  gameBest.textContent = 'Récord local: ' + bestScore;
-  playGame.addEventListener('click', () => {
-    const score = Math.floor(Math.random() * 100) + 1;
-    gameScore.textContent = score;
-    if (score > bestScore) {
-      bestScore = score;
-      localStorage.setItem('mm21-best-score', String(bestScore));
-      gameBest.textContent = '¡Nuevo récord local: ' + bestScore + '!';
-    } else gameBest.textContent = 'Récord local: ' + bestScore;
-  });
-
-  // Encuesta local: los votos no se envían a un servidor ni se comparten entre visitantes.
-  const pollKey = 'mm21-poll-choice';
-  const pollFeedback = document.getElementById('poll-feedback');
-  const savedVote = localStorage.getItem(pollKey);
-  if (savedVote) {
-    pollFeedback.textContent = 'Ya votaste en este dispositivo: ' + savedVote + '. ¡Gracias!';
-    document.querySelectorAll('.poll-option').forEach(button => button.disabled = true);
-  }
-  document.querySelectorAll('.poll-option').forEach(button => {
-    button.addEventListener('click', () => {
-      localStorage.setItem(pollKey, button.dataset.choice);
-      document.querySelectorAll('.poll-option').forEach(item => item.disabled = true);
-      pollFeedback.textContent = '¡Voto guardado en este dispositivo: ' + button.dataset.choice + '! Gracias por participar.';
-    });
-  });
-
-  // Zona secreta: el código es un easter egg público, no una medida de seguridad.
-  const secretZone = document.getElementById('secret-zone');
-  document.getElementById('secret-submit').addEventListener('click', () => {
-    const code = document.getElementById('secret-code').value.trim().toLowerCase();
-    const unlocked = code === '21';
-    document.getElementById('secret-message').style.display = unlocked ? 'block' : 'none';
-    secretZone.classList.toggle('open', unlocked);
-    if (!unlocked) alert('Ese no es el código. ¡Pista: está en el nombre!');
-    else secretZone.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
-
-  // Juego 1: pulsar tantas veces como sea posible en 10 segundos.
-  const tapButton = document.getElementById('tap-button');
-  const tapScoreEl = document.getElementById('tap-score');
-  const tapFeedback = document.getElementById('tap-feedback');
-  const tapBestEl = document.getElementById('tap-best');
-  let tapScore = 0, tapActive = false, tapTimer = null;
-  let tapBest = Number(localStorage.getItem('mm21-secret-tap-best') || 0);
-  tapBestEl.textContent = 'Récord: ' + tapBest;
-  document.getElementById('tap-start').addEventListener('click', () => {
-    clearTimeout(tapTimer); tapScore = 0; tapActive = true;
-    tapScoreEl.textContent = '0'; tapButton.disabled = false;
-    tapFeedback.textContent = '¡Ya! Tienes 10 segundos.';
-    tapTimer = setTimeout(() => {
-      tapActive = false; tapButton.disabled = true;
-      tapFeedback.textContent = '¡Tiempo! Has conseguido ' + tapScore + ' pulsaciones.';
-      if (tapScore > tapBest) { tapBest = tapScore; localStorage.setItem('mm21-secret-tap-best', String(tapBest)); tapBestEl.textContent = '¡Nuevo récord: ' + tapBest + '!'; }
-    }, 10000);
-  });
-  tapButton.addEventListener('click', () => { if (!tapActive) return; tapScore++; tapScoreEl.textContent = String(tapScore); });
-
-  // Juego 2: adivinar un número con cinco intentos.
-  let secretNumber = Math.floor(Math.random() * 20) + 1, guessCount = 0, guessFinished = false;
-  const guessInput = document.getElementById('guess-input');
-  const guessFeedback = document.getElementById('guess-feedback');
-  const guessAttempts = document.getElementById('guess-attempts');
-  function resetGuess() { secretNumber = Math.floor(Math.random() * 20) + 1; guessCount = 0; guessFinished = false; guessInput.value = ''; guessFeedback.textContent = '¡Nuevo número elegido!'; guessAttempts.textContent = 'Intentos: 0/5'; }
-  document.getElementById('guess-reset').addEventListener('click', resetGuess);
-  document.getElementById('guess-submit').addEventListener('click', () => {
-    if (guessFinished) { guessFeedback.textContent = 'Pulsa «Nuevo número» para volver a jugar.'; return; }
-    const guess = Number(guessInput.value);
-    if (!Number.isInteger(guess) || guess < 1 || guess > 20) { guessFeedback.textContent = 'Escribe un número del 1 al 20.'; return; }
-    guessCount++; guessAttempts.textContent = 'Intentos: ' + guessCount + '/5';
-    if (guess === secretNumber) { guessFeedback.textContent = '🎉 ¡Correcto! Lo has adivinado.'; guessFinished = true; }
-    else if (guessCount >= 5) { guessFeedback.textContent = '¡Se acabaron los intentos! Era el ' + secretNumber + '.'; guessFinished = true; }
-    else guessFeedback.textContent = guess < secretNumber ? '⬆️ El número es más alto.' : '⬇️ El número es más bajo.';
-  });
-
-  // Juego 3: memorizar una secuencia de tres emojis.
-  const memoryChoices = ['🍎','⭐','🚀','🐸','🎮','🌙','🔥','💎'];
-  let memoryAnswer = [];
-  function newMemory() {
-    memoryAnswer = Array.from({length:3}, () => memoryChoices[Math.floor(Math.random() * memoryChoices.length)]);
-    const display = document.getElementById('memory-sequence');
-    display.textContent = memoryAnswer.join(' ');
-    document.getElementById('memory-input').value = '';
-    document.getElementById('memory-feedback').textContent = 'Memorízala... se ocultará en 3 segundos.';
-    setTimeout(() => { if (memoryAnswer.length) display.textContent = '❔ ❔ ❔'; }, 3000);
-  }
-  document.getElementById('memory-new').addEventListener('click', newMemory);
-  document.getElementById('memory-check').addEventListener('click', () => {
-    const guess = Array.from(document.getElementById('memory-input').value.replace(/\s/g,''));
-    const feedback = document.getElementById('memory-feedback');
-    if (!memoryAnswer.length) { feedback.textContent = 'Primero genera una secuencia.'; return; }
-    feedback.textContent = guess.join('') === memoryAnswer.join('') ? '🏆 ¡Memoria perfecta!' : 'Casi... pulsa «Otra secuencia» para intentarlo de nuevo.';
-    memoryAnswer = [];
-  });
-</script>
-
-</body>
-</html>
+</body></html>
